@@ -1,0 +1,13 @@
+#!/bin/sh
+. /lib/functions/uci-defaults.sh
+
+board_config_update
+
+# Default open wireless for Luban: same SSID on 2.4G/5G, no password.
+# Respect values supplied through U-Boot env (05_fw_defaults) if present.
+[ -f /var/run/uboot-env/owrt_ssid ] || ucidef_set_wireless all 'OpenWrt-Luban-Xx' none ''
+[ -f /var/run/uboot-env/owrt_country ] || ucidef_set_country 'CN'
+
+board_config_flush
+
+exit 0
